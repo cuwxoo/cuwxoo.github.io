@@ -109,8 +109,8 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .pc .sc{font-size:34px;display:block;line-height:1}.pc b{font:400 26px 'Playfair Display';letter-spacing:1px}
 
 /* invite */
-.fam{display:grid;grid-template-columns:auto auto;justify-content:center;gap:10px 18px;font-size:clamp(11px,3.3vw,14px);line-height:1.7;align-items:start}.fam .ad{margin-top:8px;font-size:.93em;line-height:1.55;opacity:.85}.inv+.inv{margin-top:6px}
-.fam h4{font:600 16px 'Playfair Display';letter-spacing:1px;margin-bottom:12px}
+.fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:12px;padding:0 2px;font-size:clamp(11px,3vw,14px);line-height:1.65;align-items:start}.fam>div{min-width:0;padding:0 3px;text-align:center;overflow-wrap:anywhere}.fam .ad{margin-top:8px;font-size:.93em;line-height:1.55;opacity:.85}.inv+.inv{margin-top:6px}
+.fam h4{font:600 16px 'Playfair Display';letter-spacing:1px;margin-bottom:12px}.pn{display:block;white-space:normal;overflow-wrap:anywhere}
 
 /* ===== MONOGRAM: chữ L (trên) và C (dưới), calligraphy, tách rời nhau ===== */
 .mono{width:168px;margin:26px auto 18px;position:relative}
@@ -210,14 +210,14 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .rs .fm button{font:600 20px Montserrat}
 
 /* gift */
-.gf{height:min(130vw,620px);color:#fff;overflow:hidden}
+.gf{height:min(130vw,620px);color:#fff;overflow:hidden;background:linear-gradient(145deg,#384638,#17251c)}
 .gf img{position:absolute;inset:0}.gf:before{content:"";position:absolute;inset:0;background:#0007;z-index:1}
 .gf>div{position:absolute;z-index:2;inset:56px 20px 0}
 .gf .sc{font-size:58px;display:inline-block}.gf p{font:400 16px 'Playfair Display'}
 .gx{position:absolute;left:50%;top:50%;margin:-20px 0 0 -70px;width:140px;height:104px;border-radius:12px;background:#4b4745;border:2px solid #fffc;display:grid;place-items:center;cursor:pointer;animation:fb 2.4s ease-in-out infinite;z-index:3}
 .gx svg{width:78px;fill:none;stroke:#fff;stroke-width:2.4}
 @keyframes fb{50%{transform:translateY(-10px) rotate(-3deg)}}
-.foot{height:420px;overflow:hidden}
+.foot{height:auto;min-height:0;overflow:hidden;background:var(--d)}.foot img{position:relative;width:100%;height:auto;object-fit:contain}
 
 /* overlays */
 .ov{position:fixed;inset:0;background:#000b;z-index:50;display:none;place-items:center;padding:16px}
@@ -259,8 +259,8 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .gxs .gx{position:relative;left:auto;top:auto;margin:0;width:132px;height:120px;align-content:center;gap:2px}
 .gxs .gx:nth-child(2){animation-delay:-1.2s}.gxs .gx svg{width:56px}.gx span{font:400 28px/1 Allura;color:#fff}
 .gf .gt{font-size:14px;opacity:.85;margin-top:8px}
-.pn{display:block;white-space:nowrap}
-.gf>.gxs{inset:auto 0 auto 0;top:54%;margin:0;padding:0}
+.pn{display:block;white-space:normal;overflow-wrap:anywhere}
+.gf>.gxs{inset:auto 0 auto 0;top:56%;margin:0;padding:0 24px;justify-content:space-between}.gxs .gx{width:clamp(112px,32vw,136px);height:120px}
 .gxs .gx{background:linear-gradient(145deg,#2f6b45,#0e4d25);border-color:#f1efe6bb;box-shadow:0 10px 22px #0007}
 /* music */
 .mu{position:fixed;left:max(12px,calc(50% - 228px));bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--cream);border:0;z-index:20;display:grid;place-items:center;box-shadow:0 2px 10px #0004;cursor:pointer}
@@ -310,21 +310,21 @@ const C={
   {t:{vi:'Thánh Lễ Hôn Phối',en:'Nuptial Mass'},
    time:{vi:'9h30 Chủ nhật, ngày 20/12/2026',en:'9:30 AM, Sunday, December 20, 2026'},
    place:{vi:'Thánh Đường Giáo xứ Hòa Bình',en:'Hòa Bình Parish Church'},
-   addr:{vi:'49 Khu phố 6, Hố Nai, Đồng Nai',en:'49 Part 6, Ho Nai Ward, Dong Nai City'},img:''},
+   addr:{vi:'49 Khu phố 6, Hố Nai, Đồng Nai',en:'49 Part 6, Ho Nai Ward, Dong Nai City'},img:'images/Church.jpg'},
   {t:{vi:'Tiệc Cưới',en:'Wedding Reception'},
    time:{vi:'11h00 Chủ nhật, ngày 20/12/2026',en:'11:00 AM, Sunday, December 20, 2026'},
    place:{vi:'Trung tâm sự kiện Tiệc Cưới Tavico',en:'Tavico Event and Wedding Center'},
-   addr:{vi:'81 Đường Điểu Xiển, Khu phố 9, Phường Long Bình, Thành phố Đồng Nai. — chung vui cùng hai họ',en:'81 Dieu Xien Street, Part 9, Long Binh Ward, Dong Nai City. — joint celebration of both families'},img:'',tl:[['11:00',{vi:'Đón khách',en:'Guests arrive'}],['11:30',{vi:'Khai tiệc',en:'Reception begins'}]]}],
- gift:{groom:{bank:'Ngân hàng',name:'NGUYEN HOANG AN CU',num:'0123456789',qr:''},
-       bride:{bank:'Ngân hàng',name:'TRUONG KHANH LY',num:'9876543210',qr:''}},
+   addr:{vi:'81 Đường Điểu Xiển, Khu phố 9, Phường Long Bình, Thành phố Đồng Nai.',en:'81 Dieu Xien Street, Part 9, Long Binh Ward, Dong Nai City. — joint celebration of both families'},img:'images/Tavico.png',tl:[['11:00',{vi:'Đón khách',en:'Guests arrive'}],['11:30',{vi:'Khai tiệc',en:'Reception begins'}]]}],
+ gift:{groom:{bank:'Vietcombank',name:'NGUYEN HOANG AN CU',num:'0121000856679',qr:'images/Groom QR.jpg'},
+       bride:{bank:'VietinBank',name:'TRUONG KHANH LY',num:'100869590526',qr:'images/Bride QR.jpg'}},
 
  /* ===== ẢNH: bản NHẸ hiện trên trang, bản GỐC chỉ tải khi bấm phóng to =====
     Cách 1 (tự động): ghi đường dẫn bản nhẹ, vd 'img/hero.webp'
                       -> bản gốc tự hiểu là 'img/full/hero.jpg'  (xem hàm fullOf bên dưới)
     Cách 2 (tự chỉ định): ['img/hero.webp','goc/anh-hero-goc.jpg']
     Để trống '' = dùng ảnh mẫu. Nếu không tìm thấy bản gốc, lightbox dùng bản nhẹ. */
- img:{hero:'images/Cover.jpg',groom:'images/Groom.jpg',bride:'images/Bride.png',banner:'images/Both.png',timeline:'images/Timeline.png',c1:'images/C1.png',c2:'images/C2.png',c3:'images/C3.png',gift:'',footer:''},
- gallery:['images/IMG_1839.JPG','images/IMG_5478.JPG','images/IMG_9245.JPG','images/IMG_0512.JPG','images/Timeline.png','images/Both.png','images/Cover.jpg','images/groom.png','images/Bride.png','images/C2.png'],  /* 10 ảnh — đổi tên file ảnh của bạn vào đây */
+ img:{hero:['images/optimized/Cover.jpg','images/Cover.jpg'],groom:['images/optimized/Groom.jpg','images/Groom.jpg'],bride:['images/optimized/Bride.jpg','images/Bride.jpg'],banner:['images/optimized/Both.jpg','images/Both.jpg'],timeline:['images/optimized/Both.jpg','images/Both.jpg'],c1:['images/optimized/c1.jpg','images/c1.jpg'],c2:['images/optimized/c2.jpg','images/c2.jpg'],c3:['images/optimized/c3.jpg','images/c3.jpg'],gift:'',footer:['images/optimized/footer.jpg','images/footer.jpg']},
+ gallery:[['images/optimized/Car1.jpg','images/Car1.jpg'],['images/optimized/car2.jpg','images/car2.jpg'],['images/optimized/car3.jpg','images/car3.jpg'],['images/optimized/car4.jpg','images/car4.jpg'],['images/optimized/car5.jpg','images/car5.jpg'],['images/optimized/car6.jpg','images/car6.jpg'],['images/optimized/car7.jpg','images/car7.jpg'],['images/optimized/car8.jpg','images/car8.jpg'],['images/optimized/car9.jpg','images/car9.jpg'],['images/optimized/car10.jpg','images/car10.jpg']],  /* ảnh carousel */
  //                       // danh sách ảnh album, cùng quy tắc như trên (ảnh đầu là ảnh ngang lớn)
  music:'',                         // vd 'music.mp3'
  endpoint:''                       // (tuỳ chọn) link Google Apps Script nhận lời chúc/RSVP
@@ -334,18 +334,18 @@ const fullOf=p=>p.replace(/^img\//,'img/full/').replace(/\.(webp|avif)$/i,'.jpg'
 
 /* ===== CHỮ GIAO DIỆN 2 NGÔN NGỮ ===== */
 const U={
-vi:{grL:'Chú rể',brL:'Cô dâu',famG:'NHÀ TRAI',famB:'NHÀ GÁI',inv1:'Trân trọng kính mời',inv1d:'Trân trọng kính mời Quý Khách',inv2:'tới dự Thánh lễ và Tiệc cưới<br>của gia đình chúng tôi',dir:'CHỈ ĐƯỜNG',
+vi:{grL:'Chú rể',brL:'Cô dâu',famG:'NHÀ TRAI',famB:'NHÀ GÁI',inv1:'Trân trọng kính mời',inv1d:'Trân trọng kính mời Quý Khách',inv2:'tham dự Thánh lễ và Tiệc cưới<br>chung vui cùng gia đình chúng tôi',dir:'CHỈ ĐƯỜNG',
  wk:['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','CN'],wd:['CHỦ NHẬT','THỨ HAI','THỨ BA','THỨ TƯ','THỨ NĂM','THỨ SÁU','THỨ BẢY'],cdl:['ngày','giờ','phút','giây'],
  evh:'Thánh Lễ và Tiệc Cưới',rsvpB:'Xác nhận tham dự',mapB:'Xem bản đồ',more:'XEM THÊM',
- gbH:'Sổ lưu bút',gbP:'Cảm ơn bạn rất nhiều vì đã gửi những lời chúc mừng tốt đẹp nhất đến đám cưới của chúng tôi!',yname:'Tên của bạn',wishPh:'Gửi lời chúc tới cô dâu chú rể',wishB:'GỬI LỜI CHÚC',
- giftH:'Hộp mừng cưới',giftT:'Chạm vào hộp quà để xem mã QR',ghP:'Những khoảnh khắc ngọt ngào của chúng mình, lưu giữ mãi mãi.',giftP:'Cảm ơn tình cảm của mọi người đã dành cho chúng mình!',giftM:'Vợ chồng xin cảm ơn tất cả tình cảm của mọi người ạ ❤️',gG:'MỪNG CƯỚI ĐẾN CHÚ RỂ',gB:'MỪNG CƯỚI ĐẾN CÔ DÂU',qr:'Tải ảnh QR',cp:'Copy STK',cpd:'Đã copy ✓',
+ gbH:'Gửi lời chúc',gbP:'Một lời chúc nhỏ của bạn sẽ làm ngày vui của chúng mình thêm trọn vẹn.',yname:'Tên của bạn',wishPh:'Gửi lời chúc tới cô dâu chú rể',wishB:'GỬI LỜI CHÚC',
+ giftH:'Hộp mừng cưới',giftT:'Chạm vào hộp quà để gửi lời chúc mừng',ghP:'Những khoảnh khắc ngọt ngào của chúng mình, lưu giữ mãi mãi.',giftP:'Cảm ơn bạn đã chung vui và gửi yêu thương đến chúng mình!',giftM:'Vợ chồng xin cảm ơn tất cả tình cảm của mọi người ạ ❤️',gG:'MỪNG CƯỚI ĐẾN CHÚ RỂ',gB:'MỪNG CƯỚI ĐẾN CÔ DÂU',qr:'Tải ảnh QR',cp:'Copy STK',cpd:'Đã copy ✓',
  rsH:'Bạn sẽ tham dự chứ?',rsP:'Hãy xác nhận sự có mặt của bạn trước để chúng mình<br>chuẩn bị đón tiếp một cách chu đáo nhất.<br>Trân trọng!',phone:'Số điện thoại',yes:'Có, tôi sẽ đến',no:'Xin lỗi, tôi bận mất rồi',both:'Cả hai',
  w:['Tôi tới 1 mình','Tôi đi cùng 1 người','Tôi đi cùng 2 người','Tôi đi cùng 3 người'],note:'Lời nhắn',send:'Gửi Xác Nhận',notice:'Thông báo',thxW:'Cảm ơn bạn đã gửi lời chúc!',thxR:'Cảm ơn bạn đã xác nhận! Hẹn gặp bạn nhé.',envInv:'Trân trọng kính mời'},
 en:{grL:'The Groom',brL:'The Bride',famG:"GROOM'S FAMILY",famB:"BRIDE'S FAMILY",inv1:'With great joy, we invite',inv1d:'With great joy, we invite you',inv2:'to our Nuptial Mass and<br>Wedding Reception',dir:'DIRECTIONS',
  wk:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],wd:['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'],cdl:['days','hours','mins','secs'],
  evh:'Ceremony & Reception',rsvpB:'RSVP',mapB:'View map',more:'SEE MORE',
- gbH:'Guestbook',gbP:'Thank you so much for sending your warmest wishes for our wedding!',yname:'Your name',wishPh:'Write your wishes for the bride and groom',wishB:'SEND WISHES',
- giftH:'Wedding Gift Box',giftT:'Tap a gift box to reveal the QR code',ghP:'Our wedding album captures the gentle glow of love – moments of laughter, tenderness, and forever promises.',giftP:'Thank you for all the love you have shown us!',giftM:'With heartfelt thanks for all your love ❤️',gG:'GIFT TO THE GROOM',gB:'GIFT TO THE BRIDE',qr:'Save QR',cp:'Copy account no.',cpd:'Copied ✓',
+ gbH:'Send us your wishes',gbP:'A few kind words from you will make our special day even more memorable.',yname:'Your name',wishPh:'Write your wishes for the bride and groom',wishB:'SEND WISHES',
+ giftH:'Wedding Gift Box',giftT:'Tap a gift box to send your congratulations',ghP:'Our wedding album captures the gentle glow of love – moments of laughter, tenderness, and forever promises.',giftP:'Thank you for celebrating with us and sharing your love!',giftM:'With heartfelt thanks for all your love ❤️',gG:'GIFT TO THE GROOM',gB:'GIFT TO THE BRIDE',qr:'Save QR',cp:'Copy account no.',cpd:'Copied ✓',
  rsH:'Will you join us?',rsP:'Please let us know if you can come<br>so we can welcome you with the utmost care.<br>With gratitude!',phone:'Phone number',yes:'Yes, I will be there',no:"Sorry, I can't make it",both:'Both',
  w:['Just me','Me + 1 guest','Me + 2 guests','Me + 3 guests'],note:'Message',send:'Send RSVP',notice:'Notice',thxW:'Thank you for your wishes!',thxR:'Thank you for confirming! See you there.',envInv:'With great joy, we invite'}
 };
@@ -363,7 +363,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const ph=(n,a='#8fa88c',b='#2d3a26',c='#fff')=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 800'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs><rect width='600' height='800' fill='url(#g)'/><text x='300' y='410' fill='${c}' fill-opacity='.7' font-family='sans-serif' font-size='34' text-anchor='middle'>${n}</text></svg>`);
 const pic=v=>Array.isArray(v)?{s:v[0],f:v[1]||fullOf(v[0])}:{s:v,f:fullOf(v)};
 const imgTag=(v,label,extra='')=>{if(!v)return `<img src="${ph(label)}" alt="" ${extra}>`;const p=pic(v);return `<img src="${p.s}" data-full="${p.f}" alt="" onerror="this.onerror=null;this.src=ph('${label}')" ${extra}>`};
-const I=(k,l)=>imgTag(C.img[k],l||'Ảnh '+k,k==='hero'?'loading="eager"':'loading="lazy"');
+const I=(k,l)=>imgTag(C.img[k],l||'Ảnh '+k,k==='hero'?'loading="eager" decoding="async"':'loading="lazy" decoding="async"');
 const D=new Date(C.date),pad=n=>String(n).padStart(2,'0');
 const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const ini=s=>s.trim().split(' ').pop()[0].toUpperCase();
@@ -378,13 +378,14 @@ const monoSVG=()=>{const M=C.mono;return `<svg viewBox="0 0 150 200">
  <text class="m2" x="${M.botXY[0]}" y="${M.botXY[1]}" font-size="${M.size}" text-anchor="middle">${monoBot()}</text></svg>`};
 
 /* ===== DỰNG TRANG theo ngôn ngữ hiện tại ===== */
-let galOpen=false,ps2=[],carIdx=0,carHold=0;
+let galOpen=false,ps2=[],carIdx=0,carHold=0,carRAF=0,plRAF=0;
 const MAPSVG=`<svg viewBox="0 0 96 64"><rect width="96" height="64" fill="#e6eedf"/><rect x="58" y="6" width="28" height="20" rx="3" fill="#cfe3c6"/><path d="M0 50C20 44 34 56 54 48S86 40 96 44" stroke="#a9cfe6" stroke-width="7" fill="none"/><path d="M0 22H96M30 0V64M70 0L60 64" stroke="#fff" stroke-width="4" fill="none"/><path d="M0 36L96 14" stroke="#f6e3a1" stroke-width="3" fill="none"/><g class="pin"><path d="M44 12c-7 0-12 5-12 11 0 8 12 20 12 20s12-12 12-20c0-6-5-11-12-11z" fill="#e0405e"/><circle cx="44" cy="23" r="4.5" fill="#fff"/></g></svg>`;
 const GIFTSVG=`<svg viewBox="0 0 80 70"><rect x="10" y="26" width="60" height="38" rx="3"/><rect x="6" y="16" width="68" height="14" rx="3"/><path d="M40 16v48M40 16C28 2 18 6 24 12c4 4 16 4 16 4zM40 16C52 2 62 6 56 12c-4 4-16 4-16 4z"/></svg>`;
 function carGo(i,smooth=true){const ct=$('#ct');if(!ct)return;const sl=$$('.sl',ct);i=(i+sl.length)%sl.length;ct.scrollTo({left:sl[i].offsetLeft-(ct.clientWidth-sl[i].offsetWidth)/2,behavior:smooth?'smooth':'auto'})}
 function carUpd(){const ct=$('#ct');if(!ct)return;const sl=$$('.sl',ct),c=ct.scrollLeft+ct.clientWidth/2;let b=0,bd=1e9;sl.forEach((x,i)=>{const d=Math.abs(x.offsetLeft+x.offsetWidth/2-c);if(d<bd){bd=d;b=i}});carIdx=b;sl.forEach((x,i)=>x.classList.toggle('act',i===b));$$('#cn i').forEach((d,i)=>d.classList.toggle('on',i===b))}
+function scheduleCarUpd(){if(carRAF)return;carRAF=requestAnimationFrame(()=>{carRAF=0;carUpd()})}
 function initCar(){const ct=$('#ct');if(!ct)return;const hold=()=>carHold=Date.now()+8000;
- ct.addEventListener('scroll',()=>requestAnimationFrame(carUpd),{passive:true});['pointerdown','wheel','touchstart'].forEach(ev=>ct.addEventListener(ev,hold,{passive:true}));
+ ct.addEventListener('scroll',scheduleCarUpd,{passive:true});['pointerdown','wheel','touchstart'].forEach(ev=>ct.addEventListener(ev,hold,{passive:true}));
  $('#cr .pv').onclick=()=>{hold();carGo(carIdx-1)};$('#cr .nx').onclick=()=>{hold();carGo(carIdx+1)};
  $$('#cn i').forEach(d=>d.onclick=()=>{hold();carGo(+d.dataset.i)});carGo(carIdx,false);carUpd()}
 setInterval(()=>{const cr=$('#cr');if(!cr||Date.now()<carHold)return;const r=cr.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;carGo(carIdx+1)},3600);
@@ -397,9 +398,9 @@ function build(instant){
  const toP=qp.get('to'),guest=toP||tr(C.guest);
  const dd=`${pad(D.getDate())}.${pad(D.getMonth()+1)}.${D.getFullYear()}`;
  const nl=x=>String(x).split('|').join('<br>'),fam=(t,p)=>`<div><h4>${t}</h4>${tr(p.parents).map(x=>`<span class="pn">${x}</span>`).join('')}<div class="ad">${nl(tr(p.city))}</div></div>`;
- const evs=C.events.map((e,i)=>`<div class="ec r ${i%2?'rt':'l'}"><div class="ph">${imgTag(e.img,'Ảnh địa điểm')}</div><h3>${tr(e.t)}</h3><p>🕒 ${tr(e.time)}</p><p>📍 ${tr(e.place)}<small>${tr(e.addr)}</small></p>${(e.tl||[]).length?`<div class="tlm">${e.tl.map(x=>`<div><b>${x[0]}</b>${tr(x[1])}</div>`).join('')}</div>`:''}<a class="map" href="${mapUrl(trv(e.place)+' '+trv(e.addr))}" target="_blank" rel="noopener">${MAPSVG}<span>${u('dir')}<small>Google Maps</small></span><em>›</em></a><div class="bs"><button data-rv="${tr(e.t)}">${u('rsvpB')}</button></div></div>`).join('');
+ const evs=C.events.map((e,i)=>`<div class="ec r ${i%2?'rt':'l'}"><div class="ph">${imgTag(e.img,'Ảnh địa điểm','loading="lazy" decoding="async"')}</div><h3>${tr(e.t)}</h3><p>🕒 ${tr(e.time)}</p><p>📍 ${tr(e.place)}<small>${tr(e.addr)}</small></p>${(e.tl||[]).length?`<div class="tlm">${e.tl.map(x=>`<div><b>${x[0]}</b>${tr(x[1])}</div>`).join('')}</div>`:''}<a class="map" href="${mapUrl(trv(e.place)+' '+trv(e.addr))}" target="_blank" rel="noopener">${MAPSVG}<span>${u('dir')}<small>Google Maps</small></span><em>›</em></a><div class="bs"><button data-rv="${tr(e.t)}">${u('rsvpB')}</button></div></div>`).join('');
  const gal=C.gallery.length?C.gallery:Array.from({length:10},()=>'');
- const gk=gal.map((x,i)=>`<div class="sl zm">${imgTag(x,'Ảnh album '+(i+1),'loading="lazy"')}</div>`).join('');
+ const gk=gal.map((x,i)=>`<div class="sl zm">${imgTag(x,'Ảnh album '+(i+1),'loading="lazy" decoding="async"')}</div>`).join('');
  const cal=(()=>{const yy=D.getFullYear(),m=D.getMonth(),f=(new Date(yy,m,1).getDay()+6)%7,n=new Date(yy,m+1,0).getDate();let h=u('wk').map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat(f);
   for(let d=1;d<=n;d++)h+=d==D.getDate()?`<span class="hl">${d}<svg viewBox="0 0 36 32"><path pathLength="1" d="M18 29C4 19 2 11 6 6c4-4 10-2 12 3 2-5 8-7 12-3 4 5 2 13-12 23z"/></svg></span>`:`<span>${d}</span>`;return h})();
 
@@ -428,10 +429,11 @@ function build(instant){
 <section style="padding-top:20px"><div class="col"><div class="r" style="--d:.1s">${I('c1','Ảnh 1')}</div><div class="r" style="--d:.35s">${I('c2','Ảnh 2')}</div><div class="r" style="--d:.6s">${I('c3','Ảnh 3')}</div></div><div class="mem sc wp">Our Memories</div></section>
 <section class="gh"><div class="sc r rt">of LOVE</div><h3 class="r l">GOLDEN HOUR</h3><p class="r">${u('ghP')}</p></section>
 <section class="cr" id="cr"><button class="ca pv" aria-label="Prev">‹</button><button class="ca nx" aria-label="Next">›</button><div class="ct" id="ct">${gk}</div><div class="cn" id="cn">${gal.map((_,i)=>`<i data-i="${i}"></i>`).join('')}</div></section>
+
+<section class="gf"><div><div class="sc wp">${u('giftH')}</div><p class="r">${u('giftP')}</p><p class="r gt">${u('giftT')}</p></div>
+ <div class="gxs">${['groom','bride'].map(k=>`<div class="gx" data-gift="${k}">${GIFTSVG}<span>${u(k==='groom'?'grL':'brL')}</span></div>`).join('')}</div></section>
 <section class="w gb"><h2 class="wp">${u('gbH')}</h2><p class="r">${u('gbP')}</p>
  <form class="fm r" id="gf"><input name="name" placeholder="${u('yname')}" required><textarea name="msg" placeholder="${u('wishPh')}" required></textarea><button>${u('wishB')}</button></form></section>
-<section class="gf">${I('gift','Ảnh hộp mừng cưới')}<div><div class="sc wp">${u('giftH')}</div><p class="r">${u('giftP')}</p><p class="r gt">${u('giftT')}</p></div>
- <div class="gxs">${['groom','bride'].map(k=>`<div class="gx" data-gift="${k}">${GIFTSVG}<span>${u(k==='groom'?'grL':'brL')}</span></div>`).join('')}</div></section>
 <section class="w rs" id="rsvp"><h2 class="wp">${u('rsH')}</h2><p class="r">${u('rsP')}</p>
  <form class="fm r" id="rf"><div class="row"><input name="name" placeholder="${u('yname')}" required><input name="phone" type="tel" inputmode="numeric" placeholder="${u('phone')}" required></div>
  <div class="ra"><label><input type="radio" name="ok" value="Có" checked>${u('yes')}</label><label><input type="radio" name="ok" value="Không">${u('no')}</label></div>
@@ -470,7 +472,7 @@ function build(instant){
 const gc=(g,t)=>`<div><b>${t}</b><img src="${g.qr||ph('QR','#f1f1f1','#d6d6d6','#222')}" alt="QR"><div>${g.bank}<br>${g.name}<br>${g.num}</div><a href="${g.qr||ph('QR')}" download="qr-${t}.png"><button style="border:0;background:#eee;border-radius:20px;padding:6px 10px;font:11px Montserrat;margin:6px 2px;cursor:pointer">${u('qr')}</button></a><button data-cp="${g.num}">${u('cp')}</button></div>`;
 
 /* ---- parallax ---- */
-const pl=()=>{const h=innerHeight;ps2.forEach(s=>{const r=s.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const im=$('img',s);im.style.transform=`translateY(${(r.top+r.height/2-h/2)*-.14}px)`})};
+const pl=()=>{if(plRAF)return;plRAF=requestAnimationFrame(()=>{plRAF=0;const h=innerHeight;ps2.forEach(s=>{const r=s.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const im=s.querySelector("img");if(im)im.style.transform="translateY("+((r.top+r.height/2-h/2)*-.14)+"px)"})})};
 addEventListener('scroll',pl,{passive:true});
 
 /* ---- đếm ngược ---- */
